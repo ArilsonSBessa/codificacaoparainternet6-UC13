@@ -1,0 +1,202 @@
+/* Fontes do Google Fonts: Merriweather para os títulos e Poppins para o texto */
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap");
+
+/* ===== Variáveis: a identidade da Rota Mineira Turismo ===== */
+/* Mudar uma cor aqui muda todas as páginas do site */
+:root {
+  --cor-primaria: #1f5f3f;
+  --cor-primaria-escura: #15432c;
+  --cor-secundaria: #d9a21b;
+  --cor-fundo: #f7f4ec;
+  --cor-superficie: #ffffff;
+  --cor-texto: #2b2b25;
+  --cor-texto-suave: #5f5c52;
+  --cor-clara: #ffffff;
+  --cor-borda: #e4ddca;
+  --cor-sombra: rgba(31, 95, 63, 0.12);
+  --fonte-texto: "Poppins", Arial, sans-serif;
+  --fonte-titulo: "Merriweather", Georgia, serif;
+  --raio: 12px;
+  --largura-maxima: 960px;
+}
+
+/* ===== Reset: tira as margens padrão do navegador ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Base ===== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-primaria);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+a:hover,
+a:focus {
+  color: var(--cor-secundaria);
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px max(24px, calc((100% - var(--largura-maxima)) / 2 + 24px));
+  background-color: var(--cor-primaria);
+  border-bottom: 4px solid var(--cor-secundaria);
+}
+
+.logo {
+  margin: 0;
+  color: var(--cor-clara);
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ===== Menu ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--cor-clara);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--cor-primaria-escura);
+  color: var(--cor-secundaria);
+}
+
+/* Página atual destacada no menu */
+nav a[aria-current="page"] {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-primaria-escura);
+}
+
+/* ===== Conteúdo ===== */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+main > p {
+  color: var(--cor-texto-suave);
+  font-size: 1.05rem;
+  max-width: 640px;
+}
+
+/* Listas viram cartões (ex.: lista de destinos) */
+main ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+main li a {
+  display: block;
+  padding: 24px;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-secundaria);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  box-shadow: 0 4px 12px var(--cor-sombra);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+main li a:hover,
+main li a:focus {
+  color: var(--cor-primaria);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--cor-sombra);
+}
+
+/* ===== Botão ===== */
+.botao {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-clara);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.botao:hover,
+.botao:focus {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-primaria-escura);
+}
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 24px;
+  background-color: var(--cor-primaria-escura);
+  color: var(--cor-clara);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}

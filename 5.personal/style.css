@@ -1,0 +1,263 @@
+/* Fontes do Google Fonts: Montserrat (títulos, forte e esportiva) e Inter (texto, fácil de ler) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&display=swap");
+
+/* ===== Paleta e tipografia: energia com contraste alto ===== */
+/*
+  Pares de cor (texto / fundo) e razão de contraste:
+  --cor-texto        / --cor-fundo      13,83 : 1
+  --cor-texto        / --cor-clara      14,68 : 1
+  --cor-texto-suave  / --cor-fundo       7,12 : 1
+  --cor-texto-suave  / --cor-clara       7,56 : 1
+  --cor-destaque     / --cor-fundo       4,88 : 1
+  --cor-destaque     / --cor-clara       5,18 : 1
+  --cor-destaque-hover / --cor-fundo     6,88 : 1
+  --cor-clara        / --cor-escura     17,74 : 1
+  --cor-energia      / --cor-escura      6,23 : 1
+  --cor-escura       / --cor-energia     6,23 : 1
+*/
+:root {
+  --cor-escura: #111827;
+  --cor-energia: #ff6b1a;
+  --cor-destaque: #c2410c;
+  --cor-destaque-hover: #9a3412;
+  --cor-fundo: #fff7ed;
+  --cor-clara: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #4b5563;
+  --cor-borda: #fed7aa;
+  --fonte-titulo: "Montserrat", Arial, sans-serif;
+  --fonte-texto: "Inter", Arial, sans-serif;
+  --raio: 14px;
+  --largura-maxima: 1000px;
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-size: 18px;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.7;
+}
+
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+}
+
+h2 {
+  color: var(--cor-destaque);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+a:hover,
+a:focus {
+  color: var(--cor-destaque-hover);
+}
+
+/* ===== Cabeçalho (fundo escuro, texto branco e laranja) ===== */
+header {
+  padding: 24px max(24px, calc((100% - var(--largura-maxima)) / 2 + 24px)) 80px;
+  background-color: var(--cor-escura);
+  color: var(--cor-clara);
+  border-bottom: 6px solid var(--cor-energia);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 72px;
+}
+
+nav a {
+  color: var(--cor-clara);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--cor-energia);
+  text-decoration: underline;
+}
+
+header h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.subtitulo {
+  color: var(--cor-energia);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 8px 0 32px;
+}
+
+/* ===== Botão (fundo laranja, texto escuro) ===== */
+.botao {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background-color: var(--cor-energia);
+  color: var(--cor-escura);
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.botao:hover,
+.botao:focus {
+  color: var(--cor-escura);
+  transform: scale(1.05);
+}
+
+/* ===== Seções ===== */
+main section {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 56px 24px;
+  scroll-margin-top: 16px;
+}
+
+#sobre p {
+  color: var(--cor-texto-suave);
+  max-width: 680px;
+}
+
+/* Formação e certificações lado a lado */
+#formacao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.cartao {
+  padding: 32px;
+  border-top: 6px solid var(--cor-energia);
+  border-radius: var(--raio);
+  background-color: var(--cor-clara);
+}
+
+.cartao h2 {
+  font-size: 1.35rem;
+}
+
+.cartao ul {
+  padding-left: 20px;
+}
+
+.cartao li {
+  margin-bottom: 8px;
+}
+
+.cartao li::marker {
+  color: var(--cor-destaque);
+}
+
+/* Tipos de treino como etiquetas */
+#treinos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+#treinos li {
+  padding: 10px 22px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 999px;
+  background-color: var(--cor-clara);
+  font-weight: 600;
+}
+
+/* ===== Galeria ===== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.galeria img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--raio);
+}
+
+/* ===== Contato ===== */
+#contato {
+  max-width: calc(var(--largura-maxima) - 48px);
+  margin-bottom: 56px;
+  padding: 40px;
+  border-left: 6px solid var(--cor-energia);
+  border-radius: var(--raio);
+  background-color: var(--cor-clara);
+}
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 24px;
+  background-color: var(--cor-escura);
+  color: var(--cor-clara);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+
+  nav {
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-size: 2.4rem;
+  }
+
+  .subtitulo {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  #contato {
+    margin: 0 16px 40px;
+    padding: 28px 20px;
+  }
+}

@@ -1,0 +1,182 @@
+/* Fontes do Google Fonts: Playfair Display para os títulos e Poppins para o texto */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600&display=swap");
+
+/* ===== Variáveis: a paleta e a tipografia da Jardim Secreto ===== */
+:root {
+  --cor-primaria: #8e3b5a;
+  --cor-rosa-claro: #fde4ec;
+  --cor-verde: #2f6b45;
+  --cor-verde-claro: #e3f4e8;
+  --cor-fundo: #fffafb;
+  --cor-superficie: #ffffff;
+  --cor-faixa: #fbf0f3;
+  --cor-texto: #3a2a30;
+  --cor-texto-suave: #6e5a62;
+  --cor-clara: #ffffff;
+  --cor-borda: #f1d6df;
+  --cor-sombra: rgba(142, 59, 90, 0.1);
+  --fonte-texto: "Poppins", Arial, sans-serif;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
+  --raio: 12px;
+  --largura-maxima: 1000px;
+}
+
+/* ===== Reset: tira as margens padrão do navegador ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+}
+
+/* Títulos h1 e h2 numa segunda fonte, diferente da do texto */
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-primaria);
+  line-height: 1.2;
+}
+
+/* ===== Topo (seletor de ID) ===== */
+#topo {
+  padding: 64px max(24px, calc((100% - var(--largura-maxima)) / 2 + 24px)) 32px;
+  background-color: var(--cor-rosa-claro);
+  text-align: center;
+}
+
+#topo h1 {
+  font-size: 2.75rem;
+  margin-bottom: 12px;
+}
+
+#topo p {
+  color: var(--cor-texto-suave);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+#topo p a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* ===== Menu ===== */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 999px;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--cor-primaria);
+  color: var(--cor-clara);
+}
+
+/* ===== Seções das datas ===== */
+main {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  gap: 32px;
+}
+
+main section {
+  padding: 32px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  box-shadow: 0 4px 16px var(--cor-sombra);
+  scroll-margin-top: 24px;
+}
+
+main h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+main p {
+  margin-bottom: 8px;
+}
+
+main h3 {
+  margin: 24px 0 12px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Classe .destaque: a data especial mais próxima ===== */
+.destaque {
+  background-color: var(--cor-verde-claro);
+  border-color: var(--cor-verde);
+  font-weight: 700;
+}
+
+.destaque h2 {
+  color: var(--cor-verde);
+}
+
+/* ===== Lista de produtos com faixas (nth-child) ===== */
+main ul {
+  list-style: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  overflow: hidden;
+}
+
+main li {
+  padding: 12px 20px;
+}
+
+main li:nth-child(odd) {
+  background-color: var(--cor-faixa);
+}
+
+/* ===== Rodapé ===== */
+footer {
+  padding: 32px 24px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-clara);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+  #topo h1 {
+    font-size: 2rem;
+  }
+
+  main section {
+    padding: 24px;
+  }
+}

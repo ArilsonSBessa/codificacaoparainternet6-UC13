@@ -1,0 +1,29 @@
+:root {
+  --cor-primaria: #9a3412;
+  --cor-fundo: #fff7ed;
+  --cor-destaque: #c2410c; /* Erro 5: a variável não existia */
+}
+
+body {
+  font-family: Arial, sans-serif; /* Erro 2: faltava o ponto e vírgula */
+  background-color: var(--cor-fundo);
+}
+
+h1 {
+  color: var(--cor-primaria); /* Erro 1: "colour" não existe em CSS */
+}
+
+header {
+  /* Erro 3: era ".header" (classe), mas o cabeçalho é a tag <header> */
+  background-color: var(--cor-primaria);
+}
+
+#cardapio p {
+  color: #333333;
+}
+
+#cardapio .prato-do-dia {
+  /* Erro 4: "#cardapio p" (ID + tag) vencia ".prato-do-dia" (só classe) */
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
